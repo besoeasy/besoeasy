@@ -12,6 +12,8 @@
   --photo-border: rgba(0, 0, 0, 0.08);
   --photo-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.08);
   --status-dot: #16a34a;
+  --measure: clamp(20rem, 62vmin, 40rem);
+  --frame-gap: clamp(8px, 2vmin, 14px);
 }
 
 *,
@@ -78,10 +80,10 @@ svg {
 /* Layout */
 .page {
   width: 100%;
-  max-width: 48rem;
+  max-width: min(96vw, 72rem);
   min-width: 0;
   margin: auto;
-  padding: 2.5rem 1.25rem 4rem;
+  padding: clamp(1.25rem, 5vmin, 3.5rem) clamp(1rem, 4vw, 2rem) clamp(3rem, 8vmin, 4.5rem);
   overflow-x: visible;
   overflow-wrap: break-word;
 }
@@ -92,10 +94,10 @@ svg {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: 34rem;
-  margin: 0 auto 2.5rem;
+  max-width: min(100%, var(--measure));
+  margin: 0 auto clamp(1.5rem, 6vmin, 2.5rem);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.75rem;
+  font-size: clamp(0.6875rem, 2.8vmin, 0.75rem);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -110,7 +112,7 @@ svg {
 
 .topnav {
   display: inline-flex;
-  gap: 1.25rem;
+  gap: clamp(0.85rem, 3.5vmin, 1.25rem);
 }
 
 .topnav a {
@@ -127,7 +129,7 @@ svg {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
+  gap: clamp(1.25rem, 5vmin, 2.5rem);
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -138,14 +140,14 @@ svg {
 /* Photo — centered anchor, inset with an offset frame */
 .photo-frame {
   position: relative;
-  width: min(72%, 25rem);
+  width: min(clamp(15rem, 70vmin, 32rem), calc(100% - 2rem));
   margin: 0 auto;
 }
 
 .photo-frame::before {
   content: "";
   position: absolute;
-  inset: 14px -14px -14px 14px;
+  inset: var(--frame-gap) calc(var(--frame-gap) * -1) calc(var(--frame-gap) * -1) var(--frame-gap);
   border: 1px solid var(--gray-900);
   opacity: 0.14;
   pointer-events: none;
@@ -181,7 +183,7 @@ svg {
   position: absolute;
   inset: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.625rem;
+  font-size: clamp(0.5rem, 2vmin, 0.625rem);
   line-height: 1;
   color: var(--gray-600);
   pointer-events: none;
@@ -199,14 +201,14 @@ svg {
   flex-direction: column;
   align-items: center;
   align-self: center;
-  gap: 1rem;
+  gap: clamp(0.75rem, 2.5vmin, 1rem);
   width: 100%;
 }
 
 /* Name */
 .name-line {
   margin: 0;
-  font-size: clamp(2.6rem, 9vw, 3.75rem);
+  font-size: clamp(2rem, 13vmin, 4.5rem);
   line-height: 0.98;
   font-weight: 800;
   letter-spacing: -0.05em;
@@ -219,16 +221,20 @@ svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.65rem;
   margin: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.8125rem;
+  font-size: clamp(0.625rem, 3.2vmin, 0.8125rem);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gray-600);
   text-align: center;
+}
+
+.role-line > span:nth-child(2) {
+  min-width: 0;
 }
 
 /* Focus chips */
@@ -244,13 +250,13 @@ svg {
 
 .chip {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.6875rem;
+  font-size: clamp(0.625rem, 2.8vmin, 0.6875rem);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gray-700);
   border: 1px solid var(--gray-200);
-  padding: 0.45rem 0.65rem;
+  padding: clamp(0.35rem, 1.8vmin, 0.45rem) clamp(0.5rem, 2.5vmin, 0.65rem);
   background: var(--bg);
 }
 
@@ -259,16 +265,16 @@ svg {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   width: 100%;
-  max-width: 34rem;
+  max-width: min(100%, var(--measure));
   list-style: none;
-  margin: 0.5rem 0 0;
+  margin: clamp(0.25rem, 1.5vmin, 0.5rem) 0 0;
   padding: 0;
   border-top: 1px solid var(--gray-200);
   border-bottom: 1px solid var(--gray-200);
 }
 
 .stat {
-  padding: 0.85rem 0.5rem;
+  padding: clamp(0.6rem, 2.5vmin, 0.85rem) clamp(0.3rem, 1.5vmin, 0.5rem);
 }
 
 .stat + .stat {
@@ -277,17 +283,19 @@ svg {
 
 .stat b {
   display: block;
-  font-size: 1.25rem;
+  font-size: clamp(1rem, 4.5vmin, 1.5rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
 
 .stat span {
+  display: block;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.625rem;
+  font-size: clamp(0.5625rem, 2.2vmin, 0.6875rem);
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
+  overflow-wrap: break-word;
   text-transform: uppercase;
   color: var(--gray-600);
 }
@@ -304,10 +312,13 @@ svg {
 .email-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: clamp(0.5rem, 2vmin, 0.65rem);
   border: 1px solid var(--gray-900);
-  padding: 0.7rem 1rem;
-  font-size: 0.9375rem;
+  padding: clamp(0.6rem, 2.5vmin, 0.8rem) clamp(0.8rem, 3.5vmin, 1.1rem);
+  font-size: clamp(0.85rem, 3.8vmin, 1rem);
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--gray-900);
@@ -321,7 +332,9 @@ svg {
 }
 
 .email-label {
-  flex-shrink: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 .copy-hint {
@@ -338,6 +351,7 @@ svg {
 }
 
 .copy-status {
+  flex-shrink: 0;
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--status-dot);
@@ -353,7 +367,7 @@ svg {
 
 /* Connect */
 .connect {
-  margin-top: 3rem;
+  margin-top: clamp(2rem, 7vmin, 3rem);
   text-align: center;
 }
 
@@ -394,7 +408,7 @@ svg {
   align-items: center;
   gap: 0.5rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.9375rem;
+  font-size: clamp(0.8125rem, 3.4vmin, 0.9375rem);
   font-weight: 600;
   color: var(--gray-600);
   white-space: nowrap;
@@ -419,7 +433,7 @@ svg {
 
 /* Footer */
 .site-footer {
-  margin-top: 3rem;
+  margin-top: clamp(2rem, 7vmin, 3rem);
   padding-top: 1.5rem;
   border-top: 1px solid var(--gray-200);
   text-align: center;
@@ -437,9 +451,9 @@ svg {
 /* Activity Section (writing list) */
 .activity-section {
   width: 100%;
-  max-width: 34rem;
+  max-width: min(100%, var(--measure));
   min-width: 0;
-  margin: 3rem auto 0;
+  margin: clamp(2rem, 7vmin, 3rem) auto 0;
   padding-top: 1.5rem;
   border-top: 1px solid var(--gray-200);
   opacity: 0;
@@ -513,7 +527,7 @@ svg {
   max-width: 100%;
   padding: 0.8rem 0.25rem;
   border-top: 1px solid var(--gray-200);
-  font-size: 0.875rem;
+  font-size: clamp(0.8125rem, 3.2vmin, 0.875rem);
   color: var(--gray-700);
   text-decoration: none;
   transition: color 0.2s ease, background-color 0.2s ease;
@@ -559,50 +573,64 @@ svg {
   flex-shrink: 0;
 }
 
-/* Responsive */
+/* Responsive — most sizing above is fluid (clamp/vmin); these are the
+   structural changes fluid sizes can't express. */
 @media (max-width: 480px) {
-  .page {
-    padding: 1.75rem 1rem 3.5rem;
-  }
-  .hero {
-    gap: 1.5rem;
-  }
-  .photo-frame {
-    width: min(78%, 25rem);
-  }
-  .stat b {
-    font-size: 1rem;
-  }
-  .stat span {
-    font-size: 0.5625rem;
+  .copy-hint {
+    display: none;
   }
   .activity-item {
     gap: 0.5rem;
-    font-size: 0.8125rem;
+  }
+  .activity-tag {
+    min-width: 2.75rem;
   }
   .activity-time {
     font-size: 0.75rem;
-  }
-  .site-footer {
-    margin-top: 2.5rem;
   }
   .social-footer {
     gap: 0.875rem 1.125rem;
   }
 }
 
-@media (min-width: 640px) {
-  .page {
-    padding: 3rem 1.5rem 4rem;
+@media (max-width: 360px) {
+  .topbar {
+    letter-spacing: 0.04em;
   }
-  .hero {
-    gap: 2.5rem;
+  .topnav {
+    gap: 0.8rem;
   }
-}
-
-@media (min-width: 768px) {
-  .page {
-    padding: 3.5rem 1.5rem 4rem;
+  .role-line {
+    letter-spacing: 0.04em;
+  }
+  .role-line .sq {
+    display: none;
+  }
+  /* Stats become a stacked spec list instead of three squeezed columns */
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .stat {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0.25rem;
+    text-align: left;
+  }
+  .stat + .stat {
+    border-left: 0;
+    border-top: 1px solid var(--gray-200);
+  }
+  .stat b {
+    font-size: 1rem;
+  }
+  .stat span {
+    font-size: 0.625rem;
+    text-align: right;
+  }
+  .activity-time {
+    display: none;
   }
 }
 

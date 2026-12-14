@@ -11,91 +11,55 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
     <style>
-      * {
-        box-sizing: border-box;
+      .notfound {
+        max-width: 34rem;
+        margin: 0 auto;
       }
-      html,
-      body {
-        margin: 0;
-        min-height: 100%;
+      .notfound .name-line {
+        font-size: clamp(2.8rem, 13vmin, 4.5rem);
+        margin-top: 1.25rem;
       }
-      body {
-        display: grid;
-        place-items: center;
-        padding: 2rem 1.25rem;
-        background: #ffffff;
-        color: #111827;
-        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-        -webkit-font-smoothing: antialiased;
+      .notfound .intro {
+        margin-top: 1.5rem;
       }
-      main {
-        width: 100%;
-        max-width: 32rem;
-      }
-      .kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        margin: 0 0 1.5rem;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.75rem;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #4b5563;
-      }
-      .kicker::before {
-        content: "";
-        width: 0.4rem;
-        height: 0.4rem;
-        background: #f43f5e;
-      }
-      h1 {
-        margin: 0;
-        font-size: clamp(2.5rem, 9vw, 4.5rem);
-        line-height: 1;
-        font-weight: 800;
-        letter-spacing: -0.05em;
-      }
-      p {
-        margin: 1.5rem 0 2rem;
-        max-width: 28rem;
-        color: #4b5563;
-        font-size: 1rem;
-        line-height: 1.75;
-      }
-      .links {
+      .notfound-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.75rem 1.5rem;
+        gap: 0.75rem clamp(1.25rem, 4vmin, 1.75rem);
+        margin-top: 2rem;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.9375rem;
+        font-size: clamp(0.8125rem, 3vmin, 0.9375rem);
         font-weight: 600;
+        color: var(--gray-600);
       }
-      a {
-        color: #4b5563;
-        text-decoration: none;
+      .notfound-links a {
         transition: color 0.2s ease;
       }
-      a:hover {
-        color: #111827;
+      .notfound-links a:hover {
+        color: var(--gray-900);
       }
     </style>
   </head>
   <body>
-    <main>
-      <p class="kicker">404 · not found</p>
-      <h1>Wrong turn.</h1>
-      <p>
-        This page doesn't exist. Head back to Aman Singh Katal's homepage or browse the writing on
-        BeSoEasy.
-      </p>
-      <nav class="links" aria-label="Helpful links">
-        <a href="/">← Home</a>
-        <a href="https://blog.besoeasy.com">Writing ↗</a>
-        <a href="mailto:a@besoeasy.com">Contact ↗</a>
-      </nav>
+    <main class="page">
+      <div class="notfound">
+        <p class="role-line">
+          <span class="sq" aria-hidden="true"></span>
+          <span>404 · not found</span>
+        </p>
+        <h1 class="name-line">Wrong turn.</h1>
+        <p class="intro">
+          This page doesn't exist. Head back to Aman Singh Katal's homepage or browse the
+          writing on BeSoEasy.
+        </p>
+        <nav class="notfound-links" aria-label="Helpful links">
+          <a href="/">← Home</a>
+          <a href="https://blog.besoeasy.com">Writing ↗</a>
+          <a href="mailto:a@besoeasy.com">Contact ↗</a>
+        </nav>
+      </div>
     </main>
   </body>
 </html>
